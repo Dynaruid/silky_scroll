@@ -1,7 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silky_scroll/src/silky_scroll_animator.dart';
+
+import 'test_app.dart';
 
 /// Minimal [TickerProvider] for tests.
 class _TestVSync implements TickerProvider {
@@ -77,7 +79,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: ListView.builder(
             controller: controller,
             itemCount: 50,
@@ -102,7 +104,7 @@ void main() {
 
     testWidgets('animateToScroll updates futurePosition', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: ListView.builder(
             controller: controller,
             itemCount: 50,
@@ -128,7 +130,7 @@ void main() {
       'futurePosition is clamped to maxScrollExtent + maxBounceOvershoot',
       (tester) async {
         await tester.pumpWidget(
-          MaterialApp(
+          TestApp(
             home: ListView.builder(
               controller: controller,
               itemCount: 50,
@@ -160,7 +162,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: ListView.builder(
             controller: controller,
             itemCount: 50,
@@ -191,7 +193,7 @@ void main() {
 
     testWidgets('cancel stops animation immediately', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: ListView.builder(
             controller: controller,
             itemCount: 50,

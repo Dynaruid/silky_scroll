@@ -1,6 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' as rendering show ScrollCacheExtent;
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silky_scroll/silky_scroll.dart';
+
+import '../test_app.dart';
 
 void main() {
   group('SilkyListView', () {
@@ -9,7 +12,7 @@ void main() {
 
     testWidgets('default constructor renders children', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyListView(children: [const Text('A'), const Text('B')]),
         ),
       );
@@ -20,7 +23,7 @@ void main() {
 
     testWidgets('.builder renders items', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyListView.builder(
             itemCount: 5,
             itemBuilder: (_, i) => Text('Item $i'),
@@ -33,26 +36,57 @@ void main() {
     });
 
     testWidgets('.separated renders items and separators', (tester) async {
+      const itemKey = ValueKey('Item 2');
+
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyListView.separated(
             itemCount: 3,
-            itemBuilder: (_, i) => Text('Item $i'),
-            separatorBuilder: (_, __) => const Divider(),
+            itemBuilder: (_, i) => Text('Item $i', key: ValueKey('Item $i')),
+            separatorBuilder: (_, __) => const Text('Separator'),
+            findItemIndexCallback: (key) => key == itemKey ? 2 : null,
           ),
         ),
       );
 
       expect(find.text('Item 0'), findsOneWidget);
       expect(find.text('Item 2'), findsOneWidget);
-      expect(find.byType(Divider), findsNWidgets(2));
+      expect(find.text('Separator'), findsNWidgets(2));
+
+      final listView = tester.widget<ListView>(find.byType(ListView));
+      expect(listView.childrenDelegate.findIndexByKey(itemKey), 4);
+    });
+
+    testWidgets('converts legacy cache extent and prefers the typed value', (
+      tester,
+    ) async {
+      Widget buildList({rendering.ScrollCacheExtent? scrollCacheExtent}) {
+        return TestApp(
+          home: SilkyListView(
+            // ignore: deprecated_member_use_from_same_package
+            cacheExtent: 0,
+            scrollCacheExtent: scrollCacheExtent,
+          ),
+        );
+      }
+
+      await tester.pumpWidget(buildList());
+      final finder = find.byType(ListView);
+      expect(
+        tester.widget<ListView>(finder).scrollCacheExtent,
+        const rendering.ScrollCacheExtent.pixels(0),
+      );
+
+      const viewportExtent = rendering.ScrollCacheExtent.viewport(0.5);
+      await tester.pumpWidget(buildList(scrollCacheExtent: viewportExtent));
+      expect(tester.widget<ListView>(finder).scrollCacheExtent, viewportExtent);
     });
 
     testWidgets('respects external ScrollController', (tester) async {
       final controller = ScrollController();
 
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyListView.builder(
             controller: controller,
             itemCount: 50,
@@ -73,7 +107,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyListView.builder(
             silkyConfig: config,
             scrollSpeed: 5.0, // should be overridden by config
@@ -98,7 +132,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyListView.builder(
             mouseWheelVerticalDeltaBehavior:
                 MouseWheelVerticalDeltaBehavior.always,
@@ -117,7 +151,7 @@ void main() {
 
     testWidgets('passes scrollDirection and reverse', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyListView.builder(
             scrollDirection: Axis.horizontal,
             reverse: true,
@@ -132,7 +166,7 @@ void main() {
 
     testWidgets('passes padding and shrinkWrap', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyListView(
             padding: const EdgeInsets.all(16),
             shrinkWrap: true,

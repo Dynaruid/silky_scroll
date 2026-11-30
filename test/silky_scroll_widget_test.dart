@@ -1,7 +1,9 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silky_scroll/silky_scroll.dart';
+
+import 'test_app.dart';
 
 void main() {
   group('SilkyScroll widget', () {
@@ -10,7 +12,7 @@ void main() {
     tearDown(SilkyScrollGlobalManager.instance.resetForTesting);
     testWidgets('renders child via builder', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyScroll(
             builder: (context, controller, physics, _) => ListView(
               controller: controller,
@@ -28,7 +30,7 @@ void main() {
       ScrollController? capturedController;
 
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyScroll(
             builder: (context, controller, physics, _) {
               capturedController = controller;
@@ -50,7 +52,7 @@ void main() {
       final externalController = ScrollController();
 
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyScroll(
             controller: externalController,
             builder: (context, controller, physics, _) => ListView.builder(
@@ -77,7 +79,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyScroll.fromConfig(
             config: config,
             builder: (context, controller, physics, _) => ListView(
@@ -102,7 +104,7 @@ void main() {
     ) async {
       Future<void> pumpWithConfig(SilkyScrollConfig config) {
         return tester.pumpWidget(
-          MaterialApp(
+          TestApp(
             home: SilkyScroll.fromConfig(
               config: config,
               builder: (context, controller, physics, _) => ListView(
@@ -141,7 +143,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyScroll(
             builder: (context, controller, physics, _) => ListView(
               controller: controller,
@@ -161,7 +163,7 @@ void main() {
 
     testWidgets('disposes without errors', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyScroll(
             builder: (context, controller, physics, _) => ListView(
               controller: controller,
@@ -173,7 +175,7 @@ void main() {
       );
 
       // Replace with a different widget to trigger dispose
-      await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+      await tester.pumpWidget(const TestApp(home: SizedBox()));
       await tester.pump();
       // No errors expected
     });
@@ -182,7 +184,7 @@ void main() {
       'blockWebOverscrollBehaviorX: true calls incrementWidgetBlock on mount',
       (tester) async {
         await tester.pumpWidget(
-          MaterialApp(
+          TestApp(
             home: SilkyScroll(
               builder: (context, controller, physics, _) => ListView(
                 controller: controller,
@@ -195,7 +197,7 @@ void main() {
 
         // Default blockWebOverscrollBehaviorX is true → increment called
         // Dispose should decrement
-        await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+        await tester.pumpWidget(const TestApp(home: SizedBox()));
         await tester.pump();
       },
     );
@@ -204,7 +206,7 @@ void main() {
       'blockWebOverscrollBehaviorX: false does not call incrementWidgetBlock',
       (tester) async {
         await tester.pumpWidget(
-          MaterialApp(
+          TestApp(
             home: SilkyScroll(
               blockWebOverscrollBehaviorX: false,
               builder: (context, controller, physics, _) => ListView(
@@ -217,7 +219,7 @@ void main() {
         );
 
         // Dispose should not call decrement
-        await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+        await tester.pumpWidget(const TestApp(home: SizedBox()));
         await tester.pump();
       },
     );
@@ -226,7 +228,7 @@ void main() {
       'didUpdateWidget toggles blockWebOverscrollBehaviorX correctly',
       (tester) async {
         await tester.pumpWidget(
-          MaterialApp(
+          TestApp(
             home: SilkyScroll(
               blockWebOverscrollBehaviorX: true,
               builder: (context, controller, physics, _) => ListView(
@@ -240,7 +242,7 @@ void main() {
 
         // Change to false → should call decrementWidgetBlock
         await tester.pumpWidget(
-          MaterialApp(
+          TestApp(
             home: SilkyScroll(
               blockWebOverscrollBehaviorX: false,
               builder: (context, controller, physics, _) => ListView(
@@ -254,7 +256,7 @@ void main() {
 
         // Change back to true → should call incrementWidgetBlock
         await tester.pumpWidget(
-          MaterialApp(
+          TestApp(
             home: SilkyScroll(
               blockWebOverscrollBehaviorX: true,
               builder: (context, controller, physics, _) => ListView(
@@ -267,7 +269,7 @@ void main() {
         );
 
         // Clean up
-        await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+        await tester.pumpWidget(const TestApp(home: SizedBox()));
         await tester.pump();
       },
     );
@@ -278,7 +280,7 @@ void main() {
       const config = SilkyScrollConfig(blockWebOverscrollBehaviorX: false);
 
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyScroll.fromConfig(
             config: config,
             builder: (context, controller, physics, _) => ListView(
@@ -292,7 +294,7 @@ void main() {
 
       expect(find.text('Config Blocking Test'), findsOneWidget);
 
-      await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+      await tester.pumpWidget(const TestApp(home: SizedBox()));
       await tester.pump();
     });
 
@@ -303,7 +305,7 @@ void main() {
         final horizontalController = ScrollController();
 
         await tester.pumpWidget(
-          MaterialApp(
+          TestApp(
             home: SizedBox(
               height: 300,
               child: SingleChildScrollView(
@@ -359,7 +361,7 @@ void main() {
         );
         expect(parentController.offset, 0);
 
-        await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+        await tester.pumpWidget(const TestApp(home: SizedBox()));
         horizontalController.dispose();
         parentController.dispose();
       },

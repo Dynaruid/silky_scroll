@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'silky_scroll_global_manager.dart';
 import 'silky_scroll_config.dart';

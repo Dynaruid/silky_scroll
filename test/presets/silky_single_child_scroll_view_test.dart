@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silky_scroll/silky_scroll.dart';
+
+import '../test_app.dart';
 
 void main() {
   group('SilkySingleChildScrollView', () {
@@ -9,7 +11,7 @@ void main() {
 
     testWidgets('renders child', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        const TestApp(
           home: SilkySingleChildScrollView(child: Text('Hello Single')),
         ),
       );
@@ -21,7 +23,7 @@ void main() {
       final controller = ScrollController();
 
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkySingleChildScrollView(
             controller: controller,
             child: Column(
@@ -45,7 +47,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        const MaterialApp(
+        const TestApp(
           home: SilkySingleChildScrollView(
             silkyConfig: config,
             scrollSpeed: 5.0,
@@ -66,7 +68,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        const TestApp(
           home: SilkySingleChildScrollView(
             mouseWheelVerticalDeltaBehavior:
                 MouseWheelVerticalDeltaBehavior.always,
@@ -84,7 +86,7 @@ void main() {
 
     testWidgets('passes scrollDirection and padding', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        const TestApp(
           home: SilkySingleChildScrollView(
             scrollDirection: Axis.horizontal,
             padding: EdgeInsets.all(16),

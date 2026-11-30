@@ -1,7 +1,9 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silky_scroll/silky_scroll.dart';
+
+import 'test_app.dart';
 
 void main() {
   group('SilkyScrollController', () {
@@ -34,7 +36,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: ListView.builder(
             controller: silkyController,
             itemCount: 50,
@@ -52,7 +54,7 @@ void main() {
 
     testWidgets('setPointerDeviceKind updates position kind', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: ListView.builder(
             controller: silkyController,
             itemCount: 50,
@@ -76,7 +78,7 @@ void main() {
 
     testWidgets('attach/detach syncs with clientController', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: ListView.builder(
             controller: silkyController,
             itemCount: 50,
@@ -97,7 +99,7 @@ void main() {
       final controller = SilkyScrollController(clientController: client);
 
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: ListView.builder(
             controller: controller,
             itemCount: 50,

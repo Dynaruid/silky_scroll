@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silky_scroll/silky_scroll.dart';
+
+import '../test_app.dart';
 
 void main() {
   group('SilkyGridView', () {
@@ -9,7 +11,7 @@ void main() {
 
     testWidgets('default constructor renders children', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyGridView(
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
@@ -25,7 +27,7 @@ void main() {
 
     testWidgets('.builder renders items', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyGridView.builder(
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
@@ -42,7 +44,7 @@ void main() {
 
     testWidgets('.count renders children', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyGridView.count(
             crossAxisCount: 3,
             children: const [Text('X'), Text('Y'), Text('Z')],
@@ -56,7 +58,7 @@ void main() {
 
     testWidgets('.extent renders children', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyGridView.extent(
             maxCrossAxisExtent: 200,
             children: const [Text('P'), Text('Q')],
@@ -72,7 +74,7 @@ void main() {
       final controller = ScrollController();
 
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyGridView.builder(
             controller: controller,
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -96,7 +98,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyGridView.count(
             silkyConfig: config,
             scrollSpeed: 5.0,
@@ -120,7 +122,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyGridView.count(
             mouseWheelVerticalDeltaBehavior:
                 MouseWheelVerticalDeltaBehavior.always,

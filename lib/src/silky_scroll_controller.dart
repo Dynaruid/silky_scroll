@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// A [ScrollController] that intercepts mouse‑wheel events.
 ///

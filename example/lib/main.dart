@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'pages/basic_scroll_page.dart';
 import 'pages/nested_scroll_page.dart';
 import 'pages/horizontal_scroll_page.dart';

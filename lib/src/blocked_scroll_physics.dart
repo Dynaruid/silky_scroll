@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Mutable state controlling whether scrolling is dynamically blocked.
 ///

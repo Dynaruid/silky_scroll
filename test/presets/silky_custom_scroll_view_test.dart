@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silky_scroll/silky_scroll.dart';
+
+import '../test_app.dart';
 
 void main() {
   group('SilkyCustomScrollView', () {
@@ -9,7 +11,7 @@ void main() {
 
     testWidgets('renders slivers', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        const TestApp(
           home: SilkyCustomScrollView(
             slivers: [
               SliverToBoxAdapter(child: Text('Sliver A')),
@@ -27,7 +29,7 @@ void main() {
       final controller = ScrollController();
 
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyCustomScrollView(
             controller: controller,
             slivers: [
@@ -54,7 +56,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        const MaterialApp(
+        const TestApp(
           home: SilkyCustomScrollView(
             silkyConfig: config,
             scrollSpeed: 5.0,
@@ -77,7 +79,7 @@ void main() {
       tester,
     ) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        const TestApp(
           home: SilkyCustomScrollView(
             mouseWheelVerticalDeltaBehavior:
                 MouseWheelVerticalDeltaBehavior.always,
@@ -95,7 +97,7 @@ void main() {
 
     testWidgets('passes scrollDirection', (tester) async {
       await tester.pumpWidget(
-        const MaterialApp(
+        const TestApp(
           home: SilkyCustomScrollView(
             scrollDirection: Axis.horizontal,
             slivers: [

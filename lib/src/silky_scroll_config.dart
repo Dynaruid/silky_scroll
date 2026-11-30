@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'silky_scroll_animator.dart';
 
 /// Controls how edge-locked scroll deltas are forwarded to ancestor

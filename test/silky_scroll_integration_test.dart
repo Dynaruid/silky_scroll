@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silky_scroll/silky_scroll.dart';
+
+import 'test_app.dart';
 
 void main() {
   group('SilkyScroll — scroll event simulation', () {
@@ -9,7 +11,7 @@ void main() {
       late StateSetter stateSetter;
 
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: StatefulBuilder(
             builder: (context, setState) {
               stateSetter = setState;
@@ -38,7 +40,7 @@ void main() {
 
     testWidgets('nested SilkyScroll widgets render', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SilkyScroll(
             builder: (context, controller, physics, _) => ListView(
               controller: controller,
@@ -75,7 +77,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: ListView.builder(
             controller: silkyController,
             itemCount: 50,
@@ -99,7 +101,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: ListView.builder(
             controller: silkyController,
             itemCount: 50,
@@ -109,7 +111,7 @@ void main() {
       );
 
       // Dispose should not throw even with guarded detach
-      await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+      await tester.pumpWidget(const TestApp(home: SizedBox()));
       await tester.pump();
 
       silkyController.dispose();

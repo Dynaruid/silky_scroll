@@ -1,10 +1,12 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silky_scroll/src/blocked_scroll_physics.dart';
 import 'package:silky_scroll/src/silky_scroll_state.dart';
 import 'package:silky_scroll/src/silky_scroll_config.dart';
 import 'package:silky_scroll/src/silky_scroll_global_manager.dart';
+
+import 'test_app.dart';
 
 /// Minimal [TickerProvider] for tests.
 class _TestVSync implements TickerProvider {
@@ -18,7 +20,7 @@ Widget _buildScrollable({
   int itemCount = 50,
   double itemHeight = 100,
 }) {
-  return MaterialApp(
+  return TestApp(
     home: ListView.builder(
       controller: controller,
       itemCount: itemCount,
@@ -32,7 +34,7 @@ Widget _buildHorizontalScrollable({
   int itemCount = 50,
   double itemWidth = 100,
 }) {
-  return MaterialApp(
+  return TestApp(
     home: SizedBox(
       height: 200,
       child: ListView.builder(
@@ -625,7 +627,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        TestApp(
           home: SizedBox(
             height: 300,
             child: SingleChildScrollView(
@@ -795,7 +797,7 @@ void main() {
         );
 
         await tester.pumpWidget(
-          MaterialApp(
+          TestApp(
             home: SingleChildScrollView(
               controller: parentController,
               child: Column(
@@ -854,7 +856,7 @@ void main() {
         );
 
         await tester.pumpWidget(
-          MaterialApp(
+          TestApp(
             home: SingleChildScrollView(
               controller: parentController,
               physics: const NeverScrollableScrollPhysics(),
@@ -914,7 +916,7 @@ void main() {
         );
 
         await tester.pumpWidget(
-          MaterialApp(
+          TestApp(
             home: SingleChildScrollView(
               controller: parentController,
               child: Column(
@@ -973,7 +975,7 @@ void main() {
         );
 
         await tester.pumpWidget(
-          MaterialApp(
+          TestApp(
             home: SingleChildScrollView(
               controller: parentController,
               child: Column(
@@ -1029,7 +1031,7 @@ void main() {
         );
 
         await tester.pumpWidget(
-          MaterialApp(
+          TestApp(
             home: SingleChildScrollView(
               controller: parentController,
               child: Column(
@@ -1078,7 +1080,7 @@ void main() {
         );
 
         await tester.pumpWidget(
-          MaterialApp(
+          TestApp(
             home: SingleChildScrollView(
               controller: parentController,
               physics: const NeverScrollableScrollPhysics(),
@@ -1131,7 +1133,7 @@ void main() {
         );
 
         await tester.pumpWidget(
-          MaterialApp(
+          TestApp(
             home: SizedBox(
               height: 300,
               child: ListView(
@@ -1191,7 +1193,7 @@ void main() {
         );
 
         await tester.pumpWidget(
-          MaterialApp(
+          TestApp(
             home: SizedBox(
               height: 220,
               child: ListView(

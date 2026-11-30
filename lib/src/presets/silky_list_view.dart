@@ -1,6 +1,6 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart' show ScrollCacheExtent;
+import 'package:flutter/rendering.dart' as rendering show ScrollCacheExtent;
+import 'package:flutter/widgets.dart';
 
 import '../silky_scroll_animator.dart';
 import '../silky_scroll_config.dart';
@@ -46,6 +46,7 @@ class SilkyListView extends StatelessWidget {
     this.addAutomaticKeepAlives = true,
     this.addRepaintBoundaries = true,
     this.addSemanticIndexes = true,
+    @Deprecated('Use scrollCacheExtent with ScrollCacheExtent.pixels instead.')
     this.cacheExtent,
     this.scrollCacheExtent,
     this.semanticChildCount,
@@ -92,6 +93,7 @@ class SilkyListView extends StatelessWidget {
     this.addAutomaticKeepAlives = true,
     this.addRepaintBoundaries = true,
     this.addSemanticIndexes = true,
+    @Deprecated('Use scrollCacheExtent with ScrollCacheExtent.pixels instead.')
     this.cacheExtent,
     this.scrollCacheExtent,
     this.semanticChildCount,
@@ -138,6 +140,7 @@ class SilkyListView extends StatelessWidget {
     this.addAutomaticKeepAlives = true,
     this.addRepaintBoundaries = true,
     this.addSemanticIndexes = true,
+    @Deprecated('Use scrollCacheExtent with ScrollCacheExtent.pixels instead.')
     this.cacheExtent,
     this.scrollCacheExtent,
     this.dragStartBehavior = DragStartBehavior.start,
@@ -190,8 +193,13 @@ class SilkyListView extends StatelessWidget {
   final bool addAutomaticKeepAlives;
   final bool addRepaintBoundaries;
   final bool addSemanticIndexes;
+  @Deprecated('Use scrollCacheExtent with ScrollCacheExtent.pixels instead.')
   final double? cacheExtent;
-  final ScrollCacheExtent? scrollCacheExtent;
+
+  /// How far before and after the viewport to lay out children in advance.
+  ///
+  /// Takes precedence over [cacheExtent] when both are provided.
+  final rendering.ScrollCacheExtent? scrollCacheExtent;
   final int? semanticChildCount;
   final DragStartBehavior dragStartBehavior;
   final ScrollViewKeyboardDismissBehavior keyboardDismissBehavior;
@@ -213,7 +221,9 @@ class SilkyListView extends StatelessWidget {
     final effectiveDirection = cfg?.direction ?? scrollDirection;
     final effectiveScrollCacheExtent =
         scrollCacheExtent ??
-        (cacheExtent == null ? null : ScrollCacheExtent.pixels(cacheExtent!));
+        (cacheExtent == null
+            ? null
+            : rendering.ScrollCacheExtent.pixels(cacheExtent!));
 
     return SilkyScroll(
       controller: controller,

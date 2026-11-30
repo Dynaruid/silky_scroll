@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 2.7.0
+
+- Switched the scrolling library to Flutter's core widgets and moved the example app to `material_ui` for Flutter 3.50.
+- Deprecated `cacheExtent` on the list, grid, and custom scroll view presets. Use `scrollCacheExtent` with `ScrollCacheExtent.pixels` for the same cache distance.
+- Migrated the example's Android build to built-in Kotlin and its iOS runner to the UIScene lifecycle.
+
 ## 2.6.4
 
 ### Changed

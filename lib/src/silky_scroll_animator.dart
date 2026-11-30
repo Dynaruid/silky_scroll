@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Snap threshold: when the remaining distance is below this value
 /// (in logical pixels), the scroll jumps to the target and stops.

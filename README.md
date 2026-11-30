@@ -26,6 +26,9 @@
 
 ## Getting Started
 
+The package requires Flutter 3.44 or later. The example app requires Flutter
+3.50 or later.
+
 ```bash
 flutter pub add silky_scroll
 ```
@@ -63,6 +66,11 @@ Preset widgets are drop-in replacements for Flutter's scrollable widgets. They e
 | `SilkyGridView.extent`       | `GridView.extent`       |
 | `SilkyCustomScrollView`      | `CustomScrollView`      |
 | `SilkySingleChildScrollView` | `SingleChildScrollView` |
+
+Use `scrollCacheExtent` to set the cache area for `SilkyListView`,
+`SilkyGridView`, or `SilkyCustomScrollView`. To migrate from `cacheExtent: 300`,
+use `scrollCacheExtent: const ScrollCacheExtent.pixels(300)` and import
+`ScrollCacheExtent` from `package:flutter/rendering.dart`.
 
 ### Before (builder pattern)
 
